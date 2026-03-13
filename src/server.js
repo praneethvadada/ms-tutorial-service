@@ -60,6 +60,24 @@ app.get("/", (req, res) => {
   res.send("Tech Tutorials API");
 });
 
+app.get("/health", (req, res) => {
+
+  const healthData = {
+    service: "tech-tutorials-service",
+    status: "healthy",
+    uptime: process.uptime(), // seconds
+    timestamp: new Date().toISOString(),
+    environment: process.env.NODE_ENV || "development",
+    memory: {
+      rss: process.memoryUsage().rss,
+      heapTotal: process.memoryUsage().heapTotal,
+      heapUsed: process.memoryUsage().heapUsed
+    }
+  };
+
+  res.status(200).json(healthData);
+});
+
 
 // ROOT PATH RESOLVER
 const RESERVED_ROOTS = new Set([
